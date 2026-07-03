@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #0f172a; /* Slate 900 for dark mode feel */
+    color: #f8fafc; /* Slate 50 */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  /* Reset some default Vite template constraints */
+  #root {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-inline: none !important;
+  }
+}
+
+/* Print CSS for Billing Invoices */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12px;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  
+  /* Reset background colors for headers during printing */
+  .print-bg-gray {
+    background-color: #f3f4f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Custom styles for Tally Keyboard Focus navigation */
+.tally-selected {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  border-left: 4px solid #10b981 !important;
+}
+
+.tally-selected-item {
+  background-color: #047857 !important; /* Emerald 700 */
+  color: #ffffff !important;
+}
+
+.tally-focus:focus-within,
+.tally-focus:focus {
+  outline: 2px solid #10b981;
+  outline-offset: -1px;
+}
+
+/* Custom Scrollbar for Retro Look */
+.tally-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tally-scrollbar::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.tally-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+.tally-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Highlight shortcut keys in red/orange like classic Tally */
+.shortcut-key {
+  color: #f43f5e; /* Rose 500 */
+  font-weight: 700;
+  text-decoration: underline;
+}
